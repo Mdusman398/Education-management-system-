@@ -1,0 +1,187 @@
+/* PrintableForms.css - Refined Interactive & Responsive NGO Forms */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap');
+
+:root {
+  --color-primary: #1111d4; /* Project Blue */
+  --color-accent: #059669;  /* Emerald for Success/Secondary */
+  --border-color: #000000;
+  --bg-section: #f8fafc;
+}
+
+.printable-form-v2 {
+  font-family: 'Outfit', sans-serif;
+  color: #000;
+  background: #fff;
+  width: 900px; /* Max-width for desktop */
+  max-width: 98vw;
+  margin: 10px auto;
+  padding: 6mm 8mm; /* Compact for single-page feel */
+  box-sizing: border-box;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 10px 40px -10px rgba(17, 17, 212, 0.1);
+  line-height: 1.25;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Header Section */
+.form-section-header {
+  background: #000;
+  color: #fff;
+  padding: 4px 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-top: 10px;
+  font-size: 11px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Interactive Photo Box */
+.photo-upload-label {
+  width: 110px;
+  height: 130px;
+  border: 2px dashed #cbd5e1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #f8fafc;
+  cursor: pointer;
+  transition: all 0.2s;
+  overflow: hidden;
+  position: relative;
+}
+
+.photo-upload-label:hover {
+  border-color: var(--color-primary);
+  background: #f0f7ff;
+}
+
+.photo-upload-label img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Grid System */
+.grid-container {
+  border-left: 1px solid var(--border-color);
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+}
+
+.grid-row {
+  display: flex;
+  border-bottom: 1px solid var(--border-color);
+  width: 100%;
+}
+
+.grid-cell {
+  border-right: 1px solid var(--border-color);
+  padding: 2px 8px;
+  display: flex;
+  align-items: center;
+  font-size: 11px;
+  min-height: 28px;
+}
+
+.grid-cell.label {
+  background: #fdfdfd;
+  font-weight: 700;
+  color: #1e293b;
+  min-width: 130px;
+}
+
+.grid-cell.value {
+  flex: 1;
+  padding: 0;
+}
+
+/* Form Input refined */
+.form-input {
+  width: 100%;
+  height: 100%;
+  border: none !important;
+  outline: none !important;
+  padding: 4px 8px;
+  font-size: 11px;
+  font-family: inherit;
+  background: transparent;
+  color: inherit;
+  font-weight: 600;
+}
+
+.form-input::placeholder { color: #cbd5e1; font-weight: normal; }
+.form-input:focus { background: rgba(17, 17, 212, 0.02); }
+
+/* Table Styling */
+.table-responsive { overflow-x: auto; width: 100%; }
+.form-table { width: 100%; border-collapse: collapse; font-size: 10px; margin-top: -1px; }
+.form-table th, .form-table td { border: 1px solid var(--border-color); padding: 2px 4px; text-align: left; }
+.form-table th { background: #f8fafc; font-weight: 800; font-size: 9px; vertical-align: middle; }
+
+/* Radio/Checkboxes customized */
+.radio-custom {
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 50%;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.2s;
+  background: #fff;
+}
+
+.radio-custom:checked {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+}
+
+.radio-custom:checked::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 5px;
+  height: 5px;
+  background: #fff;
+  border-radius: 50%;
+}
+
+/* Premium Buttons */
+.btn-primary {
+  background: var(--color-primary);
+  color: #fff;
+  font-weight: 700;
+  padding: 8px 24px;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(17, 17, 212, 0.2);
+  transition: all 0.2s;
+}
+
+.btn-primary:active { transform: scale(0.96); }
+
+/* Language Utilities */
+.urdu-text { font-family: 'Noto Nastaliq Urdu', serif; direction: rtl; }
+.bilingual { display: flex; flex-direction: column; line-height: 1.1; }
+
+/* Print Overrides */
+@media print {
+  .printable-form-v2 { width: 210mm; border: none; box-shadow: none; margin: 0; padding: 10mm; }
+  .no-print { display: none !important; }
+}
+
+/* Mobile Stacking */
+@media screen and (max-width: 640px) {
+  .grid-row { flex-direction: column; }
+  .grid-cell { border-right: none; border-bottom: 1px solid var(--border-color); }
+  .grid-cell.label { min-width: 100%; border-bottom: none; background: #f1f5f9; padding: 4px 8px; }
+}
+
